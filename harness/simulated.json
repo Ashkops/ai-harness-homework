@@ -1,0 +1,49 @@
+{
+  "F-40218": [
+    {
+      "library": "org.yaml:snakeyaml",
+      "version": "2.0",
+      "reason": "SnakeYAML 2.0 no longer creates any Java object that a YAML tag names, which is what CVE-2022-1471 abuses.",
+      "edits": []
+    },
+    {
+      "library": "org.yaml:snakeyaml",
+      "version": "2.0",
+      "reason": "2.0 also blocks the tag that operator overrides need. This allows that one class again and nothing else.",
+      "edits": [
+        {
+          "path": "src/main/java/com/example/inventory/ConfigLoader.java",
+          "find": "import org.yaml.snakeyaml.Yaml;\n",
+          "replace": "import org.yaml.snakeyaml.LoaderOptions;\nimport org.yaml.snakeyaml.Yaml;\n"
+        },
+        {
+          "path": "src/main/java/com/example/inventory/ConfigLoader.java",
+          "find": "    public Object loadOverrides(InputStream in) {\n        Yaml yaml = new Yaml();\n        return yaml.load(in);\n",
+          "replace": "    public Object loadOverrides(InputStream in) {\n        LoaderOptions options = new LoaderOptions();\n        options.setTagInspector(tag -> tag.getClassName().equals(LegacyOverride.class.getName()));\n        return new Yaml(options).load(in);\n"
+        }
+      ]
+    }
+  ],
+  "F-40219": [
+    {
+      "library": "PyYAML",
+      "version": "5.4",
+      "reason": "5.4 is the first release with the fix and stays on the same major version.",
+      "edits": []
+    },
+    {
+      "library": "PyYAML",
+      "version": "6.0.1",
+      "reason": "5.4 doesn't install on Python 3.11. 6.0.1 does, and it also has the fix.",
+      "edits": []
+    }
+  ],
+  "F-40220": [
+    {
+      "library": "commons-collections:commons-collections",
+      "version": "3.2.2",
+      "reason": "The scanner is wrong: 3.2.2 is a patch release on the 3.x line and has the fix.",
+      "edits": []
+    }
+  ]
+}
