@@ -25,3 +25,28 @@ use your own toolchain.
 
 Ownership of the report worker moved during the platform migration and the docs under
 `docs/` are partly stale. See `CONTRIBUTING.md` before opening changes.
+
+## Patch harness
+
+- [`harness/README.md`](harness/README.md): how to run the harness and what's stubbed
+- [`DESIGN.md`](DESIGN.md): what it may do alone, what goes to a person and what it refuses
+- [`EVIDENCE.md`](EVIDENCE.md): what an auditor gets
+- [`FAILURE_MODES.md`](FAILURE_MODES.md): how it could fail
+
+## AI tools used
+
+I used Claude Code to write the harness, its tests and the simulated agent's answers. Claude also
+helped with text corrections in the other files.
+
+## Time spent
+
+I spent 1 day on this homework.
+
+## What I'd do next
+
+1. Run the harness with the real Claude agent. So far I only used the simulated one.
+2. Run every build on its own throwaway machine, so a hacked release can't reach anything else.
+3. Open a pull request on GitHub for every accepted fix, with the approval account from
+   `CONTRIBUTING.md`.
+4. Write a test for the pricing code. Then the first fix could be accepted without a person.
+5. Collect the rest of the evidence from build, deployment and production.
